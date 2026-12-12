@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 # Run the CLI from a checkout, using the project .venv.
 here="$(cd "$(dirname "$0")/.." && pwd)"
-PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}" exec "$here/.venv/bin/python" -m flight_recorder "$@"
+PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}" exec "${FLIGHT_RECORDER_PYTHON:-$here/.venv/bin/python}" -m flight_recorder "$@"
