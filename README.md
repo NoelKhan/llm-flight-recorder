@@ -61,9 +61,11 @@ with rec.span("ask", question=q):
     answer = ask_model(build_messages(q, search(q)))
 ```
 
-`examples/lra_instrumented.py` wraps [local-repo-assistant](../local-repo-assistant) this way
-without editing it; it recorded the test fixture. [docs/llm-gateway.md](docs/llm-gateway.md)
-shows the Go llm-gateway exporting straight into the recorder.
+`examples/lra_instrumented.py` wraps [local-repo-assistant](https://github.com/NoelKhan/local-repo-assistant) this
+way without editing it; it recorded the test fixture. It needs that project checked out next to
+this one (`../local-repo-assistant`) or installed; tests and CI use the recorded fixture and do
+not need it. [docs/llm-gateway.md](docs/llm-gateway.md)
+shows the Go [llm-gateway](https://github.com/NoelKhan/llm-gateway) exporting straight into the recorder.
 
 ## Architecture
 
@@ -113,7 +115,11 @@ Reports go to `.data/ci/<run-id>/report.md`.
   documents yet; see `docs/conventions.md`.
 - **Two screens.** No dashboards, metrics or alerting.
 
-## License
+## Contributing
 
-MIT, see [LICENSE](LICENSE). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md). Plans:
-[ROADMAP.md](ROADMAP.md).
+Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[code of conduct](CODE_OF_CONDUCT.md). Planned work is in [ROADMAP.md](ROADMAP.md).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

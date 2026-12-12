@@ -1,7 +1,7 @@
 """Ask local-repo-assistant a question and record the request as GenAI spans.
 
 local-repo-assistant is not changed: this script imports its public modules
-(Index, llm_answer, the Ollama client) from the sibling folder, or from an
+(Index, llm_answer, the Ollama client) from a sibling checkout (../local-repo-assistant), or from an
 installed `local_repo_assistant`, and wraps the retrieval and chat calls with
 the flight-recorder SDK.
 
@@ -35,7 +35,10 @@ try:
     from local_repo_assistant.index import Index  # noqa: E402
     from local_repo_assistant.ollama import Client  # noqa: E402
 except ImportError:  # pragma: no cover - only without the sibling project
-    sys.exit("local-repo-assistant not found: run from Self-made or `pip install local-repo-assistant`")
+    sys.exit(
+        "local-repo-assistant not found: clone https://github.com/NoelKhan/local-repo-assistant "
+        "next to this project or install it"
+    )
 
 
 class TracedClient:

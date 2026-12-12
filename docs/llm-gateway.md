@@ -1,6 +1,6 @@
 # Recording llm-gateway traffic
 
-[llm-gateway](../../llm-gateway) exports its spans over OTLP/HTTP protobuf when
+[llm-gateway](https://github.com/NoelKhan/llm-gateway) exports its spans over OTLP/HTTP protobuf when
 `OTEL_EXPORTER_OTLP_ENDPOINT` is set, so the recorder receives them with no extra setup:
 
 ```bash
